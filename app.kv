@@ -1,0 +1,312 @@
+#:kivy 2.0.0
+
+# ---------------- Splash Screen ----------------
+<SplashScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 20
+        canvas.before:
+            Color:
+                rgb: 0.9, 0.95, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        Label:
+            text: "Welcome to\\nSaraswat Assets"
+            font_size: '28sp'
+            halign: 'center'
+            size_hint_y: 1
+
+# ---------------- Login Screen ----------------
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 15
+        canvas.before:
+            Color:
+                rgb: 0.94, 0.97, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        Label:
+            text: "Login"
+            font_size: '24sp'
+            size_hint_y: 0.5
+        
+        TextInput:
+            id: username
+            hint_text: "Username"
+            size_hint_y: None
+            height: 50
+            multiline: False
+            padding: 10
+        
+        TextInput:
+            id: password
+            hint_text: "Password"
+            size_hint_y: None
+            height: 50
+            multiline: False
+            password: True
+            padding: 10
+        
+        Button:
+            text: "Login"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 1, 1
+            on_press: root.check_login(username.text, password.text)
+
+# ---------------- Home Screen ----------------
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+        canvas.before:
+            Color:
+                rgb: 0.9, 0.95, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        # Header
+        BoxLayout:
+            size_hint_y: 0.15
+            spacing: 10
+            Label:
+                text: "Saraswat Assets"
+                font_size: '20sp'
+                size_hint_x: 0.7
+            Button:
+                text: "Menu"
+                size_hint_x: 0.3
+                on_press: root.manager.current = 'menu'
+        
+        # Buttons
+        GridLayout:
+            cols: 2
+            size_hint_y: 0.3
+            spacing: 10
+            padding: 10
+            Button:
+                text: "Add Asset"
+                background_color: 0.3, 0.69, 0.31, 1
+                on_press: root.manager.current = 'asset_form'
+            Button:
+                text: "Edit Asset"
+                background_color: 1, 0.76, 0.03, 1
+            Button:
+                text: "Delete Asset"
+                background_color: 0.96, 0.26, 0.21, 1
+            Button:
+                text: "Export Excel"
+                background_color: 0.13, 0.59, 0.95, 1
+        
+        # Asset List (placeholder)
+        ScrollView:
+            size_hint_y: 0.55
+            Label:
+                text: "No assets yet.\\nClick 'Add Asset' to add one."
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+
+# ---------------- Menu Screen ----------------
+<MenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+        canvas.before:
+            Color:
+                rgb: 0.94, 0.97, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        Label:
+            text: "Menu"
+            font_size: '24sp'
+            size_hint_y: 0.2
+        
+        Label:
+            id: user_label
+            text: "User: admin"
+            size_hint_y: 0.15
+        
+        Button:
+            text: "Change Password"
+            size_hint_y: 0.15
+            on_press: root.manager.current = 'change_password'
+        
+        Button:
+            id: user_mgmt_btn
+            text: "User Management"
+            size_hint_y: 0.15
+            on_press: root.manager.current = 'user_management'
+        
+        Button:
+            text: "Back to Home"
+            size_hint_y: 0.15
+            on_press: root.manager.current = 'home'
+        
+        Button:
+            text: "Logout"
+            size_hint_y: 0.15
+            background_color: 0.96, 0.26, 0.21, 1
+            on_press: root.manager.current = 'login'
+
+# ---------------- Asset Form Screen ----------------
+<AssetFormScreen>:
+    BoxLayout:
+        id: form_layout
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+        canvas.before:
+            Color:
+                rgb: 0.94, 0.97, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        # Header
+        BoxLayout:
+            size_hint_y: 0.1
+            Button:
+                text: "Back"
+                size_hint_x: 0.2
+                on_press: root.manager.current = 'home'
+            Label:
+                id: title_label
+                text: "Add Asset"
+                font_size: '20sp'
+        
+        # Buttons
+        BoxLayout:
+            size_hint_y: 0.1
+            Button:
+                text: "Save Asset"
+                background_color: 0.3, 0.69, 0.31, 1
+                on_press: root.save_asset()
+        
+        # Form fields will be created dynamically in Python
+
+# ---------------- Change Password Screen ----------------
+<ChangePasswordScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 15
+        canvas.before:
+            Color:
+                rgb: 0.94, 0.97, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        Label:
+            text: "Change Password"
+            font_size: '24sp'
+            size_hint_y: 0.2
+        
+        TextInput:
+            id: current_pass
+            hint_text: "Current Password"
+            size_hint_y: None
+            height: 50
+            password: True
+            padding: 10
+        
+        TextInput:
+            id: new_pass
+            hint_text: "New Password"
+            size_hint_y: None
+            height: 50
+            password: True
+            padding: 10
+        
+        TextInput:
+            id: confirm_pass
+            hint_text: "Confirm Password"
+            size_hint_y: None
+            height: 50
+            password: True
+            padding: 10
+        
+        Button:
+            text: "Save"
+            size_hint_y: None
+            height: 50
+            background_color: 0.3, 0.69, 0.31, 1
+            on_press: root.change_password(current_pass.text, new_pass.text, confirm_pass.text)
+        
+        Button:
+            text: "Back"
+            size_hint_y: None
+            height: 50
+            on_press: root.manager.current = 'home'
+
+# ---------------- User Management Screen ----------------
+<UserManagementScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+        canvas.before:
+            Color:
+                rgb: 0.94, 0.97, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        Label:
+            text: "User Management"
+            font_size: '24sp'
+            size_hint_y: 0.1
+        
+        # Current users list
+        ScrollView:
+            size_hint_y: 0.3
+            Label:
+                id: user_list
+                text: "Loading..."
+                text_size: self.size
+                padding: 10
+        
+        # Add user
+        GridLayout:
+            cols: 2
+            size_hint_y: 0.25
+            spacing: 10
+            TextInput:
+                id: new_username
+                hint_text: "Username"
+                padding: 10
+            TextInput:
+                id: new_password
+                hint_text: "Password"
+                password: True
+                padding: 10
+        
+        GridLayout:
+            cols: 2
+            size_hint_y: 0.15
+            spacing: 10
+            Button:
+                text: "Add User"
+                background_color: 0.3, 0.69, 0.31, 1
+                on_press: root.add_user(new_username.text, new_password.text)
+            Button:
+                text: "Delete Selected"
+                background_color: 0.96, 0.26, 0.21, 1
+        
+        Button:
+            text: "Back"
+            size_hint_y: 0.15
+            on_press: root.manager.current = 'home'
